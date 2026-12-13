@@ -31,11 +31,10 @@ target_link_libraries(${PROJECT_NAME}_core
   pugixml::pugixml
   nlohmann_json::nlohmann_json
 )
-ament_target_dependencies(${PROJECT_NAME}_core
-  rclcpp
-  std_msgs
-  behaviortree_cpp
-)
+target_link_libraries(${PROJECT_NAME}_core
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+  behaviortree_cpp::behaviortree_cpp)
 
 # Install library
 install(TARGETS ${PROJECT_NAME}_core
